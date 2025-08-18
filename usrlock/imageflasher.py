@@ -21,7 +21,11 @@ from time import sleep
 
 def calc_crc(data, crc=0):
     for char in data:
-        crc = ((crc << 8) | char) ^ binascii.crc_hqx(bytes([(crc >> 8) & 0xFF]), 0)
+        if isinstance(char, int):
+            char_byte = char
+        else:
+            char_byte = ord(char)
+        crc = ((crc << 8) | char_byte) ^ binascii.crc_hqx(bytes([(crc >> 8) & 0xFF]), 0)
     for i in range(0,2):
         crc = ((crc << 8) | 0) ^ binascii.crc_hqx(bytes([(crc >> 8) & 0xFF]), 0)
     return crc & 0xFFFF
